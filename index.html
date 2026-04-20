@@ -1,0 +1,1225 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>CBT TKA SD — Latihan Cerdas</title>
+<link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@400;600;700;800&family=Nunito:wght@400;600;700&display=swap" rel="stylesheet">
+
+<style>
+/* ═══════════════════════════════════════
+   VARIABLES & RESET
+═══════════════════════════════════════ */
+:root {
+  --bg:        #0f0c29;
+  --surface:   #1a1740;
+  --card:      #ffffff;
+  --accent1:   #6c63ff;
+  --accent2:   #f7971e;
+  --accent3:   #21d4fd;
+  --green:     #2ecc71;
+  --red:       #e74c3c;
+  --orange:    #f39c12;
+  --text:      #1e1b4b;
+  --muted:     #7c7899;
+  --radius:    16px;
+  --shadow:    0 8px 32px rgba(108,99,255,.18);
+  --font-head: 'Baloo 2', cursive;
+  --font-body: 'Nunito', sans-serif;
+}
+
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+body {
+  font-family: var(--font-body);
+  background: var(--bg);
+  min-height: 100vh;
+  overflow-x: hidden;
+  position: relative;
+}
+
+/* ═══════════════════════════════════════
+   ANIMATED BACKGROUND
+═══════════════════════════════════════ */
+.bg-stars {
+  position: fixed; inset: 0; z-index: 0; pointer-events: none;
+  background:
+    radial-gradient(ellipse at 20% 50%, rgba(108,99,255,.25) 0%, transparent 50%),
+    radial-gradient(ellipse at 80% 20%, rgba(33,212,253,.15) 0%, transparent 50%),
+    radial-gradient(ellipse at 60% 80%, rgba(247,151,30,.1) 0%, transparent 50%),
+    #0f0c29;
+}
+
+.star {
+  position: absolute;
+  border-radius: 50%;
+  background: #fff;
+  animation: twinkle var(--dur, 3s) infinite ease-in-out;
+}
+@keyframes twinkle {
+  0%,100%{opacity:.2;transform:scale(1)}
+  50%{opacity:.9;transform:scale(1.4)}
+}
+
+/* ═══════════════════════════════════════
+   LAYOUT
+═══════════════════════════════════════ */
+.wrap {
+  max-width: 860px;
+  margin: 0 auto;
+  padding: 20px 16px 60px;
+  position: relative;
+  z-index: 1;
+}
+
+/* ═══════════════════════════════════════
+   CARD PANELS
+═══════════════════════════════════════ */
+.panel {
+  background: rgba(255,255,255,.97);
+  border-radius: 24px;
+  padding: 36px 32px;
+  box-shadow: 0 20px 60px rgba(0,0,0,.35), inset 0 1px 0 rgba(255,255,255,.8);
+  backdrop-filter: blur(12px);
+  animation: slideUp .5s cubic-bezier(.22,1,.36,1);
+}
+
+@keyframes slideUp {
+  from{opacity:0;transform:translateY(30px)}
+  to{opacity:1;transform:translateY(0)}
+}
+
+.hidden { display: none !important; }
+
+/* ═══════════════════════════════════════
+   HEADER BADGE
+═══════════════════════════════════════ */
+.brand {
+  text-align: center;
+  margin-bottom: 28px;
+}
+.brand .logo {
+  font-family: var(--font-head);
+  font-size: 2.4rem;
+  font-weight: 800;
+  background: linear-gradient(135deg, var(--accent1), var(--accent3));
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+  line-height: 1;
+}
+.brand .sub {
+  color: var(--muted);
+  font-size: .88rem;
+  margin-top: 4px;
+}
+
+/* ═══════════════════════════════════════
+   FORM PAGE
+═══════════════════════════════════════ */
+.form-grid { display: grid; gap: 16px; }
+
+.field label {
+  display: block;
+  font-weight: 700;
+  font-size: .82rem;
+  text-transform: uppercase;
+  letter-spacing: .07em;
+  color: var(--muted);
+  margin-bottom: 6px;
+}
+
+.field input,
+.field select {
+  width: 100%;
+  padding: 13px 16px;
+  border: 2px solid #e8e4ff;
+  border-radius: 12px;
+  font-family: var(--font-body);
+  font-size: 1rem;
+  color: var(--text);
+  background: #faf9ff;
+  outline: none;
+  transition: border-color .2s, box-shadow .2s;
+}
+.field input:focus,
+.field select:focus {
+  border-color: var(--accent1);
+  box-shadow: 0 0 0 4px rgba(108,99,255,.12);
+  background: #fff;
+}
+
+.key-wrap { position: relative; }
+.key-wrap input { padding-right: 44px; }
+.key-icon {
+  position: absolute;
+  right: 14px; top: 50%;
+  transform: translateY(-50%);
+  font-size: 1.1rem;
+  cursor: pointer;
+  user-select: none;
+}
+
+/* Model badge */
+.model-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  background: linear-gradient(135deg, #e8f4ff, #f0edff);
+  border: 1.5px solid #c8d8ff;
+  border-radius: 20px;
+  padding: 5px 12px;
+  font-size: .75rem;
+  font-weight: 700;
+  color: var(--accent1);
+  margin-top: 8px;
+}
+.model-dot {
+  width: 7px; height: 7px;
+  border-radius: 50%;
+  background: var(--green);
+  animation: blink 1.4s ease-in-out infinite;
+}
+@keyframes blink { 50%{opacity:.2} }
+
+/* ═══════════════════════════════════════
+   BUTTONS
+═══════════════════════════════════════ */
+.btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 13px 26px;
+  border: none;
+  border-radius: 12px;
+  font-family: var(--font-head);
+  font-size: 1rem;
+  font-weight: 700;
+  cursor: pointer;
+  transition: transform .15s, box-shadow .15s, filter .15s;
+}
+.btn:hover { transform: translateY(-2px); filter: brightness(1.07); }
+.btn:active { transform: translateY(0); }
+
+.btn-primary {
+  background: linear-gradient(135deg, var(--accent1), #9b5de5);
+  color: #fff;
+  box-shadow: 0 6px 24px rgba(108,99,255,.4);
+  width: 100%;
+  justify-content: center;
+  font-size: 1.05rem;
+  padding: 15px;
+}
+.btn-green {
+  background: linear-gradient(135deg, #2ecc71, #27ae60);
+  color: #fff;
+  box-shadow: 0 6px 24px rgba(46,204,113,.35);
+}
+.btn-orange {
+  background: linear-gradient(135deg, var(--orange), #e67e22);
+  color: #fff;
+  box-shadow: 0 6px 20px rgba(243,156,18,.35);
+}
+.btn-red {
+  background: linear-gradient(135deg, var(--red), #c0392b);
+  color: #fff;
+  box-shadow: 0 6px 20px rgba(231,76,60,.35);
+}
+.btn-ghost {
+  background: #f0edff;
+  color: var(--accent1);
+}
+
+/* ═══════════════════════════════════════
+   LOADING SCREEN
+═══════════════════════════════════════ */
+.loading-inner {
+  text-align: center;
+  padding: 60px 32px;
+}
+.spinner {
+  width: 64px; height: 64px;
+  border: 5px solid #e8e4ff;
+  border-top-color: var(--accent1);
+  border-radius: 50%;
+  animation: spin .8s linear infinite;
+  margin: 0 auto 20px;
+}
+@keyframes spin { to { transform: rotate(360deg); } }
+.loading-text {
+  font-family: var(--font-head);
+  font-size: 1.15rem;
+  color: var(--text);
+  font-weight: 700;
+}
+.loading-sub { color: var(--muted); margin-top: 6px; font-size: .9rem; }
+.loading-model-tag {
+  margin-top: 14px;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  background: #f0edff;
+  border-radius: 20px;
+  padding: 5px 14px;
+  font-size: .78rem;
+  font-weight: 700;
+  color: var(--accent1);
+}
+
+/* ═══════════════════════════════════════
+   LATIHAN (TUTORIAL) PAGE
+═══════════════════════════════════════ */
+.latihan-steps {
+  display: grid;
+  gap: 12px;
+  margin: 20px 0 24px;
+}
+.step-card {
+  display: flex;
+  align-items: flex-start;
+  gap: 14px;
+  background: #f5f3ff;
+  border-radius: 12px;
+  padding: 14px 16px;
+  border-left: 4px solid var(--accent1);
+}
+.step-num {
+  min-width: 30px; height: 30px;
+  border-radius: 50%;
+  background: linear-gradient(135deg, var(--accent1), #9b5de5);
+  color: #fff;
+  font-weight: 800;
+  display: flex; align-items: center; justify-content: center;
+  font-size: .85rem;
+}
+.step-text { font-size: .92rem; color: var(--text); line-height: 1.5; }
+.step-text b { color: var(--accent1); }
+
+/* ═══════════════════════════════════════
+   QUIZ — TOPBAR
+═══════════════════════════════════════ */
+.quiz-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 16px;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+
+.timer-box {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  background: #fff3cd;
+  border: 2px solid #ffd666;
+  border-radius: 10px;
+  padding: 8px 14px;
+  font-family: var(--font-head);
+  font-weight: 700;
+  font-size: 1rem;
+  color: #856404;
+  transition: background .3s, border-color .3s, color .3s;
+}
+.timer-box.urgent {
+  background: #ffe0e0;
+  border-color: var(--red);
+  color: var(--red);
+  animation: pulse .6s ease-in-out infinite;
+}
+@keyframes pulse { 50%{transform:scale(1.04)} }
+
+.quiz-meta {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+.meta-pill {
+  background: #f0edff;
+  color: var(--accent1);
+  border-radius: 20px;
+  padding: 4px 12px;
+  font-size: .8rem;
+  font-weight: 700;
+}
+
+/* Progress bar */
+.prog-wrap { margin-bottom: 20px; }
+.prog-label {
+  display: flex;
+  justify-content: space-between;
+  font-size: .78rem;
+  font-weight: 700;
+  color: var(--muted);
+  margin-bottom: 6px;
+}
+.prog-bar {
+  height: 8px;
+  background: #e8e4ff;
+  border-radius: 99px;
+  overflow: hidden;
+}
+.prog-fill {
+  height: 100%;
+  background: linear-gradient(90deg, var(--accent1), var(--accent3));
+  border-radius: 99px;
+  transition: width .4s cubic-bezier(.22,1,.36,1);
+}
+
+/* Question */
+.question-box {
+  background: linear-gradient(135deg, #f5f3ff, #e8f4ff);
+  border-radius: 16px;
+  padding: 20px 22px;
+  margin-bottom: 18px;
+  border-left: 5px solid var(--accent1);
+}
+.q-num {
+  font-size: .75rem;
+  font-weight: 800;
+  text-transform: uppercase;
+  letter-spacing: .1em;
+  color: var(--accent1);
+  margin-bottom: 6px;
+}
+.q-text {
+  font-family: var(--font-head);
+  font-size: 1.05rem;
+  font-weight: 600;
+  color: var(--text);
+  line-height: 1.6;
+}
+
+/* Options */
+.options-grid { display: grid; gap: 10px; margin-bottom: 20px; }
+
+.opt {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  padding: 13px 16px;
+  border-radius: 12px;
+  background: #faf9ff;
+  border: 2px solid #e8e4ff;
+  cursor: pointer;
+  transition: all .18s;
+  font-size: .96rem;
+  color: var(--text);
+  font-weight: 600;
+}
+.opt:hover { border-color: var(--accent1); background: #f0edff; transform: translateX(4px); }
+.opt.selected {
+  background: linear-gradient(135deg, var(--accent1), #9b5de5);
+  border-color: transparent;
+  color: #fff;
+  box-shadow: 0 4px 16px rgba(108,99,255,.35);
+  transform: translateX(6px);
+}
+.opt-letter {
+  min-width: 30px; height: 30px;
+  border-radius: 50%;
+  background: rgba(108,99,255,.1);
+  color: var(--accent1);
+  font-weight: 800;
+  display: flex; align-items: center; justify-content: center;
+  font-size: .85rem;
+  transition: background .18s, color .18s;
+}
+.opt.selected .opt-letter { background: rgba(255,255,255,.2); color: #fff; }
+
+/* Quiz actions */
+.quiz-actions {
+  display: flex;
+  gap: 10px;
+  flex-wrap: wrap;
+  margin-bottom: 20px;
+}
+
+.ragu-badge {
+  background: #fff3cd;
+  border: 2px dashed var(--orange);
+  border-radius: 10px;
+  padding: 6px 12px;
+  font-size: .8rem;
+  font-weight: 700;
+  color: var(--orange);
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  margin-bottom: 12px;
+}
+.ragu-badge.hidden2 { display: none; }
+
+/* Nav grid */
+.nav-title {
+  font-size: .75rem;
+  font-weight: 800;
+  text-transform: uppercase;
+  letter-spacing: .1em;
+  color: var(--muted);
+  margin-bottom: 8px;
+}
+.nav-grid {
+  display: grid;
+  grid-template-columns: repeat(10, 1fr);
+  gap: 5px;
+  margin-bottom: 20px;
+}
+.nav-btn {
+  aspect-ratio: 1;
+  border: 2px solid #e8e4ff;
+  border-radius: 8px;
+  background: #faf9ff;
+  font-family: var(--font-head);
+  font-size: .75rem;
+  font-weight: 700;
+  cursor: pointer;
+  transition: all .15s;
+  color: var(--muted);
+  display: flex; align-items: center; justify-content: center;
+}
+.nav-btn:hover { border-color: var(--accent1); color: var(--accent1); }
+.nav-btn.done {
+  background: linear-gradient(135deg, var(--green), #27ae60);
+  border-color: transparent;
+  color: #fff;
+}
+.nav-btn.doubt {
+  background: linear-gradient(135deg, var(--orange), #e67e22);
+  border-color: transparent;
+  color: #fff;
+}
+.nav-btn.active {
+  border: 3px solid var(--accent1);
+  box-shadow: 0 0 0 3px rgba(108,99,255,.2);
+  transform: scale(1.15);
+}
+
+.legend {
+  display: flex;
+  gap: 14px;
+  flex-wrap: wrap;
+  margin-bottom: 16px;
+}
+.leg-item {
+  display: flex; align-items: center; gap: 5px;
+  font-size: .75rem; color: var(--muted); font-weight: 700;
+}
+.leg-dot { width: 12px; height: 12px; border-radius: 3px; }
+.leg-dot.done  { background: var(--green); }
+.leg-dot.doubt { background: var(--orange); }
+.leg-dot.empty { background: #e8e4ff; border: 1px solid #c8c3f0; }
+
+.finish-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+.finish-info { font-size: .85rem; color: var(--muted); font-weight: 600; }
+
+/* ═══════════════════════════════════════
+   SURVEY
+═══════════════════════════════════════ */
+.survey-header { text-align: center; margin-bottom: 24px; }
+.survey-icon   { font-size: 2.5rem; margin-bottom: 8px; }
+.survey-header h2 {
+  font-family: var(--font-head);
+  font-size: 1.5rem;
+  color: var(--text);
+}
+.survey-header p { color: var(--muted); font-size: .9rem; margin-top: 4px; }
+
+.survey-q {
+  background: #faf9ff;
+  border-radius: 12px;
+  padding: 16px 18px;
+  margin-bottom: 12px;
+  border: 2px solid #e8e4ff;
+}
+.survey-q p { font-weight: 700; font-size: .95rem; color: var(--text); margin-bottom: 10px; }
+.survey-opts { display: flex; gap: 8px; flex-wrap: wrap; }
+.survey-opt {
+  padding: 8px 16px;
+  border-radius: 20px;
+  border: 2px solid #e8e4ff;
+  background: #fff;
+  font-family: var(--font-body);
+  font-size: .85rem;
+  font-weight: 700;
+  color: var(--muted);
+  cursor: pointer;
+  transition: all .15s;
+}
+.survey-opt:hover { border-color: var(--accent1); color: var(--accent1); }
+.survey-opt.picked { background: var(--accent1); border-color: var(--accent1); color: #fff; }
+
+/* ═══════════════════════════════════════
+   RESULT
+═══════════════════════════════════════ */
+.score-hero {
+  text-align: center;
+  padding: 28px;
+  border-radius: 20px;
+  margin-bottom: 24px;
+  position: relative;
+  overflow: hidden;
+}
+.score-hero::before {
+  content: '';
+  position: absolute; inset: 0;
+  border-radius: 20px;
+}
+.score-hero.great::before { background: linear-gradient(135deg,#2ecc7122,#27ae6022); border: 2px solid #2ecc71; }
+.score-hero.ok::before    { background: linear-gradient(135deg,#f7971e22,#e67e2222); border: 2px solid #f7971e; }
+.score-hero.low::before   { background: linear-gradient(135deg,#e74c3c22,#c0392b22); border: 2px solid #e74c3c; }
+
+.score-emoji { font-size: 3.5rem; }
+.score-num {
+  font-family: var(--font-head);
+  font-size: 3rem;
+  font-weight: 800;
+  line-height: 1;
+  margin: 8px 0 4px;
+}
+.score-hero.great .score-num { color: var(--green); }
+.score-hero.ok    .score-num { color: var(--orange); }
+.score-hero.low   .score-num { color: var(--red); }
+.score-label { color: var(--muted); font-weight: 600; font-size: .9rem; }
+.score-grade {
+  display: inline-block;
+  margin-top: 12px;
+  padding: 6px 20px;
+  border-radius: 20px;
+  font-weight: 800;
+  font-size: 1.1rem;
+}
+.score-hero.great .score-grade { background: var(--green); color: #fff; }
+.score-hero.ok    .score-grade { background: var(--orange); color: #fff; }
+.score-hero.low   .score-grade { background: var(--red); color: #fff; }
+
+.stats-row {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 10px;
+  margin-bottom: 24px;
+}
+.stat-box {
+  text-align: center;
+  padding: 14px;
+  border-radius: 12px;
+  background: #faf9ff;
+  border: 2px solid #e8e4ff;
+}
+.stat-num { font-family: var(--font-head); font-size: 1.6rem; font-weight: 800; }
+.stat-box.correct .stat-num { color: var(--green); }
+.stat-box.wrong   .stat-num { color: var(--red); }
+.stat-box.skip    .stat-num { color: var(--orange); }
+.stat-label { font-size: .75rem; color: var(--muted); font-weight: 700; text-transform: uppercase; letter-spacing: .05em; margin-top: 2px; }
+
+.review-toggle {
+  background: none; border: none; cursor: pointer;
+  font-family: var(--font-head);
+  font-size: 1rem; font-weight: 700;
+  color: var(--accent1);
+  display: flex; align-items: center; gap: 6px;
+  margin-bottom: 12px;
+}
+.review-list { display: grid; gap: 12px; }
+.review-item {
+  background: #faf9ff;
+  border-radius: 12px;
+  padding: 14px 16px;
+  border-left: 4px solid #e8e4ff;
+  font-size: .88rem;
+  line-height: 1.6;
+}
+.review-item.correct-item { border-left-color: var(--green); }
+.review-item.wrong-item   { border-left-color: var(--red); }
+.review-item.skip-item    { border-left-color: var(--orange); }
+.ri-q  { font-weight: 700; color: var(--text); margin-bottom: 6px; }
+.ri-ans{ display: flex; gap: 6px; flex-wrap: wrap; margin-top: 4px; }
+.ri-chip { padding: 3px 10px; border-radius: 20px; font-size: .78rem; font-weight: 700; }
+.chip-you   { background: #e8e4ff; color: var(--accent1); }
+.chip-ok    { background: #d4f7e7; color: #1a7a45; }
+.chip-wrong { background: #ffe0e0; color: var(--red); }
+.ri-expl    { color: var(--muted); margin-top: 6px; font-size: .83rem; }
+.result-actions { display: flex; gap: 10px; flex-wrap: wrap; margin-top: 20px; }
+
+/* ═══════════════════════════════════════
+   CONFETTI & TOAST
+═══════════════════════════════════════ */
+.confetti-piece {
+  position: fixed; width: 10px; height: 10px; border-radius: 2px;
+  animation: confettiFall linear forwards;
+  z-index: 9999; pointer-events: none;
+}
+@keyframes confettiFall {
+  0%  { opacity:1; transform: translateY(-10px) rotate(0deg); }
+  100%{ opacity:0; transform: translateY(100vh) rotate(720deg); }
+}
+
+.toast {
+  position: fixed;
+  bottom: 24px; right: 24px;
+  background: var(--text); color: #fff;
+  padding: 12px 18px;
+  border-radius: 12px;
+  font-weight: 700; font-size: .88rem;
+  box-shadow: 0 8px 24px rgba(0,0,0,.25);
+  z-index: 1000;
+  animation: toastIn .3s ease;
+  max-width: 280px;
+}
+@keyframes toastIn { from{opacity:0;transform:translateY(10px)} to{opacity:1;transform:translateY(0)} }
+
+/* ═══════════════════════════════════════
+   RESPONSIVE
+═══════════════════════════════════════ */
+@media(max-width:600px){
+  .panel { padding: 24px 18px; }
+  .nav-grid { grid-template-columns: repeat(8,1fr); }
+  .stats-row { grid-template-columns: repeat(3,1fr); }
+  .quiz-meta { display: none; }
+}
+</style>
+</head>
+<body>
+
+<div class="bg-stars" id="bgStars"></div>
+
+<div class="wrap">
+
+  <!-- ══ FORM PAGE ══════════════════════════════════ -->
+  <div class="panel" id="formPage">
+    <div class="brand">
+      <div class="logo">🎓 CBT TKA SD</div>
+      <div class="sub">Platform Latihan Cerdas · Didukung AI</div>
+    </div>
+
+    <div class="form-grid">
+      <div class="field">
+        <label>👤 Nama Siswa</label>
+        <input id="nama" type="text" placeholder="Masukkan nama lengkap kamu…">
+      </div>
+
+      <div class="field">
+        <label>📚 Mata Pelajaran</label>
+        <select id="mapel">
+          <option value="Matematika">🔢 Matematika</option>
+          <option value="Bahasa Indonesia">📖 Bahasa Indonesia</option>
+        </select>
+      </div>
+
+      <div class="field">
+        <label>🔑 Gemini API Key</label>
+        <div class="key-wrap">
+          <input id="apiKey" type="password" placeholder="AIza…">
+          <span class="key-icon" id="eyeIcon" onclick="toggleKey()">👁️</span>
+        </div>
+        <div class="model-badge">
+          <span class="model-dot"></span>
+          Model: gemini-flash-latest
+        </div>
+      </div>
+    </div>
+
+    <br>
+    <button class="btn btn-primary" onclick="start()">🚀 Mulai Ujian</button>
+    <p style="text-align:center;color:var(--muted);font-size:.78rem;margin-top:14px;">
+      Data kamu aman · Soal dihasilkan AI secara real-time
+    </p>
+  </div>
+
+  <!-- ══ LOADING PAGE ═══════════════════════════════ -->
+  <div class="panel hidden" id="loadingPage">
+    <div class="loading-inner">
+      <div class="spinner"></div>
+      <div class="loading-text">Sedang Membuat Soal…</div>
+      <div class="loading-sub" id="loadingTip">AI sedang meracik 40 soal HOTS untukmu ☕</div>
+      <div class="loading-model-tag">⚡ gemini-flash-latest</div>
+    </div>
+  </div>
+
+  <!-- ══ LATIHAN PAGE ════════════════════════════════ -->
+  <div class="panel hidden" id="latihanPage">
+    <div class="brand">
+      <div class="logo">📋 Panduan Ujian</div>
+      <div class="sub" id="salamNama"></div>
+    </div>
+
+    <div class="latihan-steps">
+      <div class="step-card">
+        <div class="step-num">1</div>
+        <div class="step-text">Pilih salah satu jawaban <b>A, B, C, atau D</b> untuk setiap soal. Klik opsi untuk memilih.</div>
+      </div>
+      <div class="step-card">
+        <div class="step-num">2</div>
+        <div class="step-text">Gunakan <b>tombol navigasi nomor</b> di bawah soal untuk loncat ke soal tertentu kapan saja.</div>
+      </div>
+      <div class="step-card">
+        <div class="step-num">3</div>
+        <div class="step-text">Tekan <b>"Tandai Ragu"</b> jika belum yakin — soal akan ditandai <span style="color:var(--orange)">🟠 oranye</span> agar mudah dicek ulang.</div>
+      </div>
+      <div class="step-card">
+        <div class="step-num">4</div>
+        <div class="step-text">Waktu pengerjaan <b>75 menit</b>. Ujian otomatis dikumpulkan saat waktu habis.</div>
+      </div>
+      <div class="step-card">
+        <div class="step-num">5</div>
+        <div class="step-text">Setelah selesai, kerjakan <b>Survey Singkat</b> dan lihat <b>nilai & pembahasan lengkap</b>.</div>
+      </div>
+    </div>
+
+    <button class="btn btn-green" onclick="startQuiz()" style="width:100%;justify-content:center;">
+      ✅ Saya Siap — Mulai Ujian!
+    </button>
+  </div>
+
+  <!-- ══ QUIZ PAGE ═══════════════════════════════════ -->
+  <div class="panel hidden" id="quizPage">
+
+    <div class="quiz-header">
+      <div class="timer-box" id="timerBox">⏰ 75:00</div>
+      <div class="quiz-meta">
+        <span id="mapelBadge" class="meta-pill"></span>
+        <span id="namaBadge"  class="meta-pill"></span>
+      </div>
+    </div>
+
+    <div class="prog-wrap">
+      <div class="prog-label">
+        <span>Progress Jawaban</span>
+        <span id="progText">0 / 40</span>
+      </div>
+      <div class="prog-bar"><div class="prog-fill" id="progFill" style="width:0%"></div></div>
+    </div>
+
+    <div class="question-box">
+      <div class="q-num" id="qNum">Soal 1 dari 40</div>
+      <div class="q-text" id="qText"></div>
+    </div>
+
+    <div class="options-grid" id="optGrid"></div>
+
+    <div id="raguBadge" class="ragu-badge hidden2">⚠️ Soal ini ditandai ragu</div>
+
+    <div class="quiz-actions">
+      <button class="btn btn-orange" onclick="tandaiRagu()">🤔 Tandai Ragu</button>
+      <button class="btn btn-ghost"  onclick="hapusRagu()">✕ Hapus Tanda</button>
+      <button class="btn btn-ghost"  onclick="prevSoal()" id="btnPrev">◀ Sebelumnya</button>
+      <button class="btn btn-green"  onclick="nextSoal()" id="btnNext">Berikutnya ▶</button>
+    </div>
+
+    <div class="nav-title">Navigasi Soal</div>
+    <div class="legend">
+      <div class="leg-item"><div class="leg-dot done"></div>Terjawab</div>
+      <div class="leg-item"><div class="leg-dot doubt"></div>Ragu</div>
+      <div class="leg-item"><div class="leg-dot empty"></div>Belum</div>
+    </div>
+    <div class="nav-grid" id="navGrid"></div>
+
+    <div class="finish-row">
+      <div class="finish-info" id="finishInfo">0 soal belum dijawab</div>
+      <button class="btn btn-red" onclick="konfirmasiSelesai()">🏁 Selesai & Kumpulkan</button>
+    </div>
+  </div>
+
+  <!-- ══ SURVEY PAGE ════════════════════════════════ -->
+  <div class="panel hidden" id="surveyPage">
+    <div class="survey-header">
+      <div class="survey-icon" id="surveyIcon">📋</div>
+      <h2 id="surveyTitle">Survey</h2>
+      <p>Jawab pertanyaan berikut dengan jujur ya!</p>
+    </div>
+    <div id="surveyContent"></div>
+    <br>
+    <button class="btn btn-primary" onclick="showResult()">📊 Lihat Hasil Ujian</button>
+  </div>
+
+  <!-- ══ RESULT PAGE ════════════════════════════════ -->
+  <div class="panel hidden" id="resultPage">
+    <div class="score-hero" id="scoreHero">
+      <div class="score-emoji" id="scoreEmoji"></div>
+      <div class="score-num"   id="scoreNum"></div>
+      <div class="score-label" id="scoreLabel"></div>
+      <div class="score-grade" id="scoreGrade"></div>
+    </div>
+
+    <div class="stats-row">
+      <div class="stat-box correct"><div class="stat-num" id="stCorrect">0</div><div class="stat-label">✅ Benar</div></div>
+      <div class="stat-box wrong">  <div class="stat-num" id="stWrong">0</div>  <div class="stat-label">❌ Salah</div></div>
+      <div class="stat-box skip">   <div class="stat-num" id="stSkip">0</div>   <div class="stat-label">⬛ Kosong</div></div>
+    </div>
+
+    <button class="review-toggle" onclick="toggleReview()">
+      📖 <span id="reviewToggleText">Tampilkan Pembahasan ▼</span>
+    </button>
+    <div id="reviewList" class="review-list hidden"></div>
+
+    <div class="result-actions">
+      <button class="btn btn-primary" onclick="location.reload()">🔄 Ulangi Ujian</button>
+      <button class="btn btn-ghost"   onclick="window.print()">🖨️ Cetak Hasil</button>
+    </div>
+  </div>
+
+</div><!-- /wrap -->
+
+<!-- Confirm Overlay -->
+<div id="overlay" style="display:none;position:fixed;inset:0;background:rgba(0,0,0,.6);z-index:500;align-items:center;justify-content:center;backdrop-filter:blur(4px)">
+  <div style="background:#fff;border-radius:20px;padding:32px;max-width:380px;width:90%;text-align:center;box-shadow:0 24px 80px rgba(0,0,0,.4)">
+    <div style="font-size:2.5rem;margin-bottom:10px">🏁</div>
+    <h3 style="font-family:'Baloo 2',cursive;font-size:1.3rem;color:#1e1b4b;margin-bottom:8px">Kumpulkan Jawaban?</h3>
+    <p id="confirmMsg" style="color:#7c7899;font-size:.9rem;margin-bottom:20px"></p>
+    <div style="display:flex;gap:10px;justify-content:center">
+      <button class="btn btn-ghost" onclick="closeOverlay()">Lanjut Periksa</button>
+      <button class="btn btn-red"   onclick="finish()">Ya, Kumpulkan!</button>
+    </div>
+  </div>
+</div>
+
+<script>
+/* ══════════════════════════════════════
+   CONFIG — ubah model di sini jika perlu
+══════════════════════════════════════ */
+const GEMINI_MODEL   = "gemini-flash-latest";
+const GEMINI_API_URL = `https://generativelanguage.googleapis.com/v1beta/models/${GEMINI_MODEL}:generateContent`;
+
+/* ══════════════════════════════════════
+   STATE
+══════════════════════════════════════ */
+let API_KEY = "";
+let questions = [];
+let answers   = [];
+let ragu      = [];
+let idx       = 0;
+let timerInterval  = null;
+let timeLeft       = 4500; // 75 menit
+let reviewVisible  = false;
+
+/* ══════════════════════════════════════
+   STARS
+══════════════════════════════════════ */
+(function(){
+  const bg = document.getElementById('bgStars');
+  for(let i=0;i<120;i++){
+    const s  = document.createElement('div');
+    s.className = 'star';
+    const sz = Math.random()*2.5+.5;
+    s.style.cssText = `width:${sz}px;height:${sz}px;left:${Math.random()*100}%;top:${Math.random()*100}%;--dur:${(Math.random()*4+2).toFixed(1)}s;animation-delay:${(Math.random()*4).toFixed(1)}s;`;
+    bg.appendChild(s);
+  }
+})();
+
+/* ══════════════════════════════════════
+   UTILS
+══════════════════════════════════════ */
+const $  = id => document.getElementById(id);
+const show = id => $(id).classList.remove('hidden');
+const hide = id => $(id).classList.add('hidden');
+
+function toast(msg, dur=3000){
+  const t = document.createElement('div');
+  t.className = 'toast'; t.innerText = msg;
+  document.body.appendChild(t);
+  setTimeout(()=>t.remove(), dur);
+}
+
+function toggleKey(){
+  const inp = $('apiKey'), eye = $('eyeIcon');
+  inp.type  = inp.type==='password' ? 'text' : 'password';
+  eye.innerText = inp.type==='password' ? '👁️' : '🙈';
+}
+
+/* ══════════════════════════════════════
+   START
+══════════════════════════════════════ */
+async function start(){
+  API_KEY = $('apiKey').value.trim();
+  const nama = $('nama').value.trim();
+  if(!nama)    return toast('❗ Isi nama dulu ya!');
+  if(!API_KEY) return toast('❗ Masukkan API Key Gemini!');
+
+  hide('formPage');
+  show('loadingPage');
+
+  const tips = [
+    'AI sedang meracik 40 soal HOTS untukmu ☕',
+    'Menyusun soal-soal menantang… 🧠',
+    'Hampir selesai, tahan sebentar ya! ✨',
+    'Soal berkualitas butuh waktu sebentar 🎯',
+  ];
+  let ti = 0;
+  const tipTimer = setInterval(()=>{ $('loadingTip').innerText = tips[++ti % tips.length]; }, 2500);
+
+  const mapel = $('mapel').value;
+  questions   = await generateSoal(mapel);
+  clearInterval(tipTimer);
+
+  if(!questions.length){ show('formPage'); hide('loadingPage'); return; }
+
+  answers = new Array(questions.length).fill(null);
+  ragu    = new Array(questions.length).fill(false);
+
+  hide('loadingPage');
+  show('latihanPage');
+  $('salamNama').innerText = `Halo, ${nama}! 👋 Baca panduan ini sebelum memulai.`;
+}
+
+/* ══════════════════════════════════════
+   GENERATE SOAL — gemini-flash-latest
+══════════════════════════════════════ */
+async function generateSoal(mapel){
+  const prompt = `Buatkan 40 soal pilihan ganda HOTS (Higher Order Thinking Skills) untuk mata pelajaran ${mapel} kelas 6 SD.
+Format WAJIB berupa JSON array murni tanpa markdown, tanpa penjelasan, tanpa backtick.
+Setiap elemen memiliki field: question, options (array 4 string dimulai "A. ", "B. ", "C. ", "D. "), answer (tepat sama dengan salah satu string di options), explanation (penjelasan singkat).
+Contoh satu elemen:
+{"question":"Budi memiliki 3/4 lusin pensil...","options":["A. 6","B. 7","C. 8","D. 9"],"answer":"A. 6","explanation":"1 lusin = 12, maka 3/4 x 12 = 9."}
+Mulai langsung dengan [ dan akhiri dengan ].`;
+
+  try{
+    const res  = await fetch(GEMINI_API_URL, {
+      method:  'POST',
+      headers: { 'Content-Type':'application/json', 'X-goog-api-key': API_KEY },
+      body:    JSON.stringify({ contents:[{ parts:[{ text: prompt }] }] })
+    });
+    const data = await res.json();
+    if(data.error) throw new Error(data.error.message);
+
+    let text = data.candidates?.[0]?.content?.parts?.[0]?.text || '';
+    text = text.replace(/```json/g,'').replace(/```/g,'').trim();
+
+    const s = text.indexOf('['), e = text.lastIndexOf(']');
+    if(s===-1||e===-1) throw new Error('Format JSON tidak ditemukan dalam respons');
+
+    return JSON.parse(text.substring(s, e+1));
+
+  }catch(err){
+    toast('❌ Gagal ambil soal: '+err.message, 6000);
+    return [];
+  }
+}
+
+/* ══════════════════════════════════════
+   START QUIZ
+══════════════════════════════════════ */
+function startQuiz(){
+  hide('latihanPage');
+  show('quizPage');
+  $('mapelBadge').innerText = $('mapel').value;
+  $('namaBadge').innerText  = $('nama').value;
+  startTimer(); renderNav(); showSoal();
+}
+
+/* ══════════════════════════════════════
+   TIMER
+══════════════════════════════════════ */
+function startTimer(){
+  timerInterval = setInterval(()=>{
+    timeLeft--;
+    const m = Math.floor(timeLeft/60), s = String(timeLeft%60).padStart(2,'0');
+    const box = $('timerBox');
+    box.innerText = `⏰ ${m}:${s}`;
+    if(timeLeft<=300) box.classList.add('urgent');
+    if(timeLeft<=0){ clearInterval(timerInterval); finish(); }
+  }, 1000);
+}
+
+/* ══════════════════════════════════════
+   SHOW SOAL
+══════════════════════════════════════ */
+function showSoal(){
+  const q = questions[idx];
+  $('qNum').innerText  = `Soal ${idx+1} dari ${questions.length}`;
+  $('qText').innerText = q.question;
+
+  const grid = $('optGrid');
+  grid.innerHTML = '';
+  ['A','B','C','D'].forEach((lt,i)=>{
+    const div = document.createElement('div');
+    div.className = 'opt'+(answers[idx]===q.options[i]?' selected':'');
+    div.innerHTML = `<span class="opt-letter">${lt}</span>${q.options[i]}`;
+    div.onclick   = ()=>{ answers[idx]=q.options[i]; ragu[idx]=false; renderNav(); showSoal(); };
+    grid.appendChild(div);
+  });
+
+  ragu[idx] ? $('raguBadge').classList.remove('hidden2') : $('raguBadge').classList.add('hidden2');
+
+  const done = answers.filter(a=>a).length;
+  $('progText').innerText  = `${done} / ${questions.length}`;
+  $('progFill').style.width = (done/questions.length*100)+'%';
+
+  const rem = questions.length - done;
+  $('finishInfo').innerText = rem===0 ? '✅ Semua soal terjawab!' : `${rem} soal belum dijawab`;
+
+  $('btnPrev').style.opacity = idx===0                   ? '.4':'1';
+  $('btnNext').style.opacity = idx===questions.length-1  ? '.4':'1';
+}
+
+/* ══════════════════════════════════════
+   NAV
+══════════════════════════════════════ */
+function renderNav(){
+  const grid = $('navGrid');
+  grid.innerHTML = '';
+  questions.forEach((_,i)=>{
+    const btn = document.createElement('button');
+    btn.className = 'nav-btn';
+    btn.innerText = i+1;
+    if(ragu[i])       btn.classList.add('doubt');
+    else if(answers[i]) btn.classList.add('done');
+    if(i===idx)       btn.classList.add('active');
+    btn.onclick = ()=>{ idx=i; renderNav(); showSoal(); };
+    grid.appendChild(btn);
+  });
+}
+
+function prevSoal(){ if(idx>0)                   { idx--; renderNav(); showSoal(); } }
+function nextSoal(){ if(idx<questions.length-1)  { idx++; renderNav(); showSoal(); } }
+function tandaiRagu(){ ragu[idx]=true;  renderNav(); showSoal(); toast('🟠 Soal ditandai ragu'); }
+function hapusRagu(){  ragu[idx]=false; renderNav(); showSoal(); }
+
+/* ══════════════════════════════════════
+   CONFIRM & FINISH
+══════════════════════════════════════ */
+function konfirmasiSelesai(){
+  const done  = answers.filter(a=>a).length;
+  const belum = questions.length-done;
+  const ragus = ragu.filter(r=>r).length;
+  let msg = `Kamu sudah menjawab ${done} dari ${questions.length} soal.`;
+  if(belum>0) msg += ` ${belum} soal masih kosong.`;
+  if(ragus>0) msg += ` ${ragus} soal ditandai ragu.`;
+  msg += ' Yakin kumpulkan sekarang?';
+  $('confirmMsg').innerText = msg;
+  $('overlay').style.display = 'flex';
+}
+function closeOverlay(){ $('overlay').style.display='none'; }
+
+function finish(){
+  clearInterval(timerInterval);
+  closeOverlay();
+  hide('quizPage');
+  show('surveyPage');
+  loadSurvey($('mapel').value);
+}
+
+/* ══════════════════════════════════════
+   SURVEY
+══════════════════════════════════════ */
+function loadSurvey(mapel){
+  const surveys = {
+    'Matematika': {
+      icon:'🔢', title:'Survey Karakter Belajar',
+      qs:[
+        { q:'Saya belajar matematika setiap hari',         opts:['Selalu','Kadang-kadang','Jarang','Tidak pernah'] },
+        { q:'Saya jujur saat mengerjakan ujian',           opts:['Selalu','Kadang-kadang','Jarang','Tidak pernah'] },
+        { q:'Saya berdiskusi dengan teman saat kesulitan', opts:['Selalu','Kadang-kadang','Jarang','Tidak pernah'] },
+        { q:'Saya senang belajar matematika',              opts:['Sangat senang','Senang','Biasa saja','Tidak senang'] },
+      ]
+    },
+    'Bahasa Indonesia': {
+      icon:'📖', title:'Survey Lingkungan Belajar (Sulingjar)',
+      qs:[
+        { q:'Lingkungan sekolah terasa nyaman untuk belajar',          opts:['Sangat setuju','Setuju','Kurang setuju','Tidak setuju'] },
+        { q:'Guru menjelaskan materi dengan cara yang mudah dipahami', opts:['Sangat setuju','Setuju','Kurang setuju','Tidak setuju'] },
+        { q:'Saya gemar membaca buku di luar jam sekolah',             opts:['Sangat sering','Sering','Jarang','Tidak pernah'] },
+        { q:'Saya merasa percaya diri menulis karangan',               opts:['Sangat percaya diri','Percaya diri','Kurang percaya diri','Tidak percaya diri'] },
+      ]
+    }
+  };
+  const s = surveys[mapel] || surveys['Matematika'];
+  $('surveyIcon').innerText  = s.icon;
+  $('surveyTitle').innerText = s.title;
+
+  const cont = $('surveyContent');
+  cont.innerHTML = '';
+  s.qs.forEach(q=>{
+    const div = document.createElement('div');
+    div.className = 'survey-q';
+    div.innerHTML = `<p>${q.q}</p><div class="survey-opts">${
+      q.opts.map(o=>`<button class="survey-opt" onclick="pickSurvey(this)">${o}</button>`).join('')
+    }</div>`;
+    cont.appendChild(div);
+  });
+}
+
+function pickSurvey(btn){
+  btn.closest('.survey-opts').querySelectorAll('.survey-opt').forEach(b=>b.classList.remove('picked'));
+  btn.classList.add('picked');
+}
+
+/* ══════════════════════════════════════
+   RESULT
+══════════════════════════════════════ */
+function showResult(){
+  hide('surveyPage');
+  show('resultPage');
+
+  let correct=0, wrong=0, skipped=0;
+  questions.forEach((q,i)=>{
+    if(!answers[i])              skipped++;
+    else if(answers[i]===q.answer) correct++;
+    else                           wrong++;
+  });
+
+  const pct = Math.round(correct/questions.length*100);
+  let cls, emoji, grade, msg;
+  if(pct>=80){      cls='great'; emoji='🏆'; grade='Sangat Baik';   msg=`Nilai ${pct} — Luar biasa! Terus pertahankan!`; }
+  else if(pct>=60){ cls='ok';    emoji='😊'; grade='Cukup Baik';    msg=`Nilai ${pct} — Bagus! Terus belajar lebih keras.`; }
+  else{             cls='low';   emoji='💪'; grade='Perlu Belajar'; msg=`Nilai ${pct} — Jangan menyerah! Coba lagi yuk.`; }
+
+  $('scoreHero').className  = 'score-hero '+cls;
+  $('scoreEmoji').innerText = emoji;
+  $('scoreNum').innerText   = `${correct} / ${questions.length}`;
+  $('scoreLabel').innerText = msg;
+  $('scoreGrade').innerText = grade;
+  $('stCorrect').innerText  = correct;
+  $('stWrong').innerText    = wrong;
+  $('stSkip').innerText     = skipped;
+
+  const list = $('reviewList');
+  list.innerHTML = '';
+  questions.forEach((q,i)=>{
+    const ans = answers[i];
+    const isCorrect = ans===q.answer, isSkip = !ans;
+    const item = document.createElement('div');
+    item.className = 'review-item '+(isSkip?'skip-item':isCorrect?'correct-item':'wrong-item');
+    item.innerHTML = `
+      <div class="ri-q">${i+1}. ${q.question}</div>
+      <div class="ri-ans">
+        <span class="ri-chip chip-you">Kamu: ${ans||'—'}</span>
+        <span class="ri-chip ${isCorrect?'chip-ok':'chip-wrong'}">Kunci: ${q.answer}</span>
+        ${isCorrect?'<span class="ri-chip chip-ok">✅ Benar</span>':''}
+      </div>
+      <div class="ri-expl">💡 ${q.explanation}</div>`;
+    list.appendChild(item);
+  });
+
+  if(pct>=80) launchConfetti();
+}
+
+function toggleReview(){
+  reviewVisible = !reviewVisible;
+  reviewVisible ? $('reviewList').classList.remove('hidden') : $('reviewList').classList.add('hidden');
+  $('reviewToggleText').innerText = reviewVisible ? 'Sembunyikan Pembahasan ▲' : 'Tampilkan Pembahasan ▼';
+}
+
+/* ══════════════════════════════════════
+   CONFETTI
+══════════════════════════════════════ */
+function launchConfetti(){
+  const colors = ['#6c63ff','#f7971e','#21d4fd','#2ecc71','#e74c3c','#ffd666','#ff6b9d'];
+  for(let i=0;i<100;i++){
+    setTimeout(()=>{
+      const c = document.createElement('div');
+      c.className = 'confetti-piece';
+      c.style.cssText = `left:${Math.random()*100}vw;background:${colors[Math.floor(Math.random()*colors.length)]};width:${Math.random()*10+6}px;height:${Math.random()*10+6}px;border-radius:${Math.random()>.5?'50%':'2px'};animation-duration:${(Math.random()*2+2).toFixed(1)}s;animation-delay:${(Math.random()*.5).toFixed(2)}s;`;
+      document.body.appendChild(c);
+      setTimeout(()=>c.remove(), 4000);
+    }, i*20);
+  }
+}
+</script>
+</body>
+</html>
